@@ -1,0 +1,63 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.7'
+    id 'io.spring.dependency-management' version '1.1.7'
+
+    // Kotlin 플러그인 추가
+    id 'org.jetbrains.kotlin.jvm' version '2.0.21'
+    id 'org.jetbrains.kotlin.plugin.spring' version '2.0.21'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+description = 'algorithm'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+// Kotlin도 JDK 21로 고정
+kotlin {
+    jvmToolchain(21)
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // Kotlin 런타임/리플렉션
+    implementation 'org.jetbrains.kotlin:kotlin-reflect'
+
+    // Lombok (Java 전용)
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'org.jetbrains.kotlin:kotlin-test-junit5'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+// 🔧 Kotlin 컴파일러 타깃을 21로 명시 (둘 중 하나만 있어도 되지만 안전하게)
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    kotlinOptions {
+        jvmTarget = '21'
+        freeCompilerArgs += ['-Xjsr305=strict']
+    }
+}
