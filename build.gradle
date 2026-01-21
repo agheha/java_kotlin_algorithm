@@ -20,13 +20,17 @@ java {
 
 // Kotlin도 JDK 21로 고정
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(17)
 }
 
 configurations {
     compileOnly {
         extendsFrom annotationProcessor
     }
+}
+
+springBoot {
+    mainClass = 'com.example.AlgorithmApplicationKt'
 }
 
 repositories {
@@ -54,10 +58,9 @@ tasks.named('test') {
     useJUnitPlatform()
 }
 
-// 🔧 Kotlin 컴파일러 타깃을 21로 명시 (둘 중 하나만 있어도 되지만 안전하게)
 tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
     kotlinOptions {
-        jvmTarget = '21'
+        jvmTarget = '17'
         freeCompilerArgs += ['-Xjsr305=strict']
     }
 }
